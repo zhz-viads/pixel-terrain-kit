@@ -1,0 +1,9 @@
+.edge-test/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.mp4
+*.wav
+.env
+.env.*
