@@ -3,54 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>风邮岛 · Pixel Terrain Kit</title>
-<link rel="stylesheet" href="style.css">
+<title>风邮岛 · 四张素材拼地图</title>
+<link rel="stylesheet" href="lesson.css">
 </head>
 <body>
-<canvas id="map" aria-label="像素地形编辑画布"></canvas>
-<header class="panel"><canvas id="badge" width="26" height="26"></canvas><div><strong>风邮岛</strong><small>zhz-viads</small></div><i></i><span id="mode">编辑</span></header>
-<button id="files" class="panel">地图工程 ▾</button>
-<button id="practice" class="panel" title="载入教学地图，可撤销">跟着做</button>
-<div id="tip" class="panel" hidden></div>
-<dialog id="projects" class="panel">
-<h2>地图工程</h2>
-<p>72 × 48 格，每格 16 像素。JSON 可继续编辑，PNG 用于查看或导入游戏。</p>
-<div class="actions"><button id="openMap">打开 JSON</button><button id="exportMap">保存 JSON</button><button id="exportImage">导出 PNG</button></div>
-<input hidden type="file" id="inputMap" accept=".json,application/json">
-<hr>
-<label for="seed">群岛种子</label> <input type="number" id="seed" min="0" max="999999" step="1" value="42" required>
-<button id="roll">随机</button>
-<div class="actions"><button id="generate">生成群岛</button><button id="empty">空白云海</button><button id="grass">整片草地</button></div>
-<p id="feedback" role="status">打开和新建地图都可以撤销。</p>
-<button id="back">返回编辑</button></dialog>
-<nav class="panel" aria-label="地图工具">
-<button id="undo" title="撤销 Ctrl+Z" data-icon="undo"></button>
-<button id="redo" title="重做 Ctrl+Y" data-icon="redo"></button><i></i>
-<button id="inspect" title="四角拼接检视 M">四角</button>
-<button id="hit" title="碰撞检视 C，绿可走，红阻挡">碰撞</button>
-<button id="grid" title="网格 G" data-icon="grid"></button>
-<button id="trees" title="显示树木与岩石 T" data-icon="tree" aria-pressed="true"></button>
-<button id="save" title="导出全图 PNG" data-icon="save"></button>
-<button id="reset" title="恢复初始地形（可撤销）" data-icon="reset"></button>
-<button id="info" title="操作说明" data-icon="help"></button>
-</nav>
-<button id="play" class="panel" data-icon="play"><span>试玩</span></button>
-<section id="dock" class="panel" aria-label="地块笔刷">
-<div id="materials"></div><i></i><div id="sizes"><small>笔刷大小</small><div>
-<button title="单格" data-r="0"><b></b></button>
-<button title="3 格" data-r="1"><b></b></button>
-<button title="5 格" data-r="2"><b></b></button>
-</div></div>
+<header>
+  <div class="brand"><img alt="" src="assets/flowers.png"><strong>风邮岛</strong><span>像素地图课</span></div>
+  <div class="nav"><span>by zhz-viads</span><a href="editor.html">打开地形编辑器 ↗</a></div>
+</header>
+<main>
+<div class="intro"><div><small>01　/　素材复用</small><h1>四张小图，怎么拼得自然？</h1></div>
+  <button id="saveView">↓　保存画面</button></div>
+<div class="layout">
+<section aria-label="地形对比">
+  <div id="stage">
+    <canvas width="448" height="256" id="sample" aria-label="同一批像素素材的两种拼法"></canvas>
+    <div id="labels"><b id="left"></b><b id="right"></b></div>
+    <div id="divider"><strong>↔</strong></div>
+    <input id="compare" type="range" min="0" max="100" value="39" aria-label="调整左右对照范围">
+    <div id="where" hidden></div>
+  </div>
+  <div class="under"><span id="hint"></span><div id="panbar" hidden><button id="homeView">回原点</button><button id="zoomOut">拉远</button></div>
+  <form id="seedForm"><label for="number">世界种子</label><input id="number" type="number" required min="0" max="999999" value="42" step="1"><button type="submit">生成</button><button type="button" id="seed">随机</button></form></div>
+  <div class="library"><div class="head"><h2>素材盘</h2><span>点图替换本地 PNG</span><button id="restore">还原</button></div>
+    <div id="cards"></div>
+    <input id="local" type="file" hidden accept="image/png">
+  </div>
 </section>
-<div class="panel" id="zoom"><button id="minus" title="缩小" data-icon="minus"></button><button id="home" title="居中并恢复缩放">100%</button><button id="plus" title="放大" data-icon="plus"></button></div>
-<div id="maskView" class="panel" hidden></div>
-<div id="note" role="status"></div>
-<div id="walk" class="panel" hidden>WASD / 方向键移动　·　按 Tab 返回编辑</div>
-<dialog id="help" class="panel"><h2>风邮岛 · 操作说明</h2>
-<p>按 1 至 4 选择地表，按住左键涂画。右键拖动地图，滚轮缩放。点击缩放百分比可回到地图中心。</p>
-<p>按 M 查看鼠标附近四个格心怎样决定当前材质的边界。按 C 检查碰撞，绿色可走，红色阻挡。按 G 切换网格，按 T 显示或隐藏植被和岩石。地形改动会自动保存在当前浏览器中。</p>
-<p>按 Ctrl + Z 撤销，Ctrl + Y 重做。恢复原图也可以撤销。在「地图工程」中打开或保存 JSON，导出 PNG，或按种子生成群岛。</p>
-<p>点「试玩」后用 WASD 或方向键走动。云海、树干和岩石会挡路。按 2 画一格宽的邮路，遇到云海换 4 搭木桥。点击「跟着做」可体验送信练习。</p>
-<button id="close">知道了</button></dialog>
-<script src="world.js"></script><script src="paint.js"></script><script src="grove.js"></script><script src="post.js"></script><script src="main.js"></script>
-</body></html>
+<aside>
+  <h2>拼接原理</h2>
+  <div id="chapters"></div>
+  <div class="explain"><div id="key"></div><p id="idea"></p><p id="try"></p></div>
+</aside>
+</div>
+<footer><span id="message" role="status">替换的图片仅在本页使用，刷新后恢复示例。</span><a href="WORKFLOW.md">阅读制作笔记 ↗</a></footer>
+</main>
+<script src="world.js"></script><script src="materials.js"></script><script src="stitch.js"></script><script src="lesson.js"></script>
+</body>
+</html>

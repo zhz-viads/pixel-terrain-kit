@@ -35,7 +35,7 @@ async function screenshot(name){
   const {data}=await send('Page.captureScreenshot',{format:'png'});
   fs.writeFileSync(path.join(__dirname,name+'.png'),Buffer.from(data,'base64'));
 }
-const timeout=setTimeout(()=>{edge.kill();process.exit(1)},25000);
+const timeout=setTimeout(()=>{edge.kill();process.exit(1)},48000);
 async function test(){
   const {targetId}=await send('Target.createTarget',{url:'about:blank'});
   sessionId=(await send('Target.attachToTarget',{targetId,flatten:true})).sessionId;
@@ -43,6 +43,41 @@ async function test(){
   await send('Emulation.setDeviceMetricsOverride',{width:1360,height:768,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:pathToFileURL(path.join(__dirname,'index.html')).href});await pause(950);
   assert.deepEqual(errors,[]);
+  await screenshot('lesson');
+  assert(await check("chapter===0&&layers.length===4"));
+  assert(await check("const initial=screen.toDataURL();byId('compare').value=12;paintSample();screen.toDataURL()!==initial"));
+  await check("byId('chapters').children[2].click()");await screenshot('corners');
+  await check("byId('chapters').children[3].click()");await screenshot('patterns');
+  await check("byId('seed').click()");
+  assert(await check("seed!==42"));
+  await check("byId('restore').click();byId('chapters').children[5].click()");
+  assert(await check("const firstSeed=screen.toDataURL();byId('number').value=731;byId('seedForm').requestSubmit();screen.toDataURL()!==firstSeed&&seed===731"));
+  assert(await check("byId('number').value=42;byId('seedForm').requestSubmit();screen.toDataURL()===firstSeed"));
+  await check("byId('zoomOut').click()");await screenshot('chunks');
+  assert(await check("zoom===2&&screen.toDataURL()!==firstSeed"));
+  await check("byId('zoomOut').click()");
+  assert(await check("seed===42&&cache.pages.size>0"));
+  await check("const start=screen.toDataURL();px=-137;py=183;paintSample()");
+  const seams=await check(`(()=>{
+    const a=g.getImageData(0,0,width,height).data;
+    const b=engine.patch(px,py,width,height).getContext('2d').getImageData(0,0,width,height).data;
+    let n=0,diff=[];
+    for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]){
+      n++;if(diff.length<8)diff.push([i/4%width+px,Math.floor(i/4/width)+py,a[i],b[i]]);
+    }
+    return {n,diff};
+  })()`);
+  console.log('Chunk differences',seams);assert.equal(seams.n,0);
+  assert(await check("screen.toDataURL()===engine.patch(px,py,width,height).toDataURL()"));
+  await check("for(let i=0;i<24;i++)cache.view(i*512,0,400,256);byId('homeView').click()");
+  assert(await check("cache.pages.size===36&&screen.toDataURL()===start"));
+  assert(await check("(async()=>{const image=await new Promise(r=>layers[1].toBlob(r));await replaceImage(image,0);return layers[0].toDataURL()===layers[1].toDataURL()})()"));
+  assert(await check("byId('restore').click();screen.toDataURL()===start"));
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:820,deviceScaleFactor:1,mobile:true});
+  assert(await check("document.body.scrollWidth<=innerWidth"));
+  await send('Emulation.setDeviceMetricsOverride',{width:1360,height:768,deviceScaleFactor:1,mobile:false});
+  await check("document.querySelector('.nav a').click()");await pause(950);
+  assert.deepEqual(errors,[]);console.log('Edge: four assets, replacement, chunk seams, negative coordinates and cache eviction passed');
   await check("$('reset').click();$('note').style.opacity=0");await pause(300);
   console.log(await check("[objects.length,last,JSON.stringify(hover)]"));
   await screenshot('preview');

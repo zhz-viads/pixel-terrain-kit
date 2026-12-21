@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+:root{--ink:#203439;--green:#126950;--paper:#fffdf0;--red:#b93d29}
+body{margin:0;color:var(--ink);font:500 15px/1.55 "Microsoft YaHei UI",sans-serif;background-color:#f5f1e1;background-image:radial-gradient(#d7d5c4 1px,transparent 1px);background-size:16px 16px}
+header,.intro,.nav,.brand,.head,.under,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:62px;padding:0 max(4vw,(100vw - 1340px)/2);background:var(--paper);border-bottom:2px solid var(--ink)}
+.brand{gap:10px}.brand img{width:43px;image-rendering:pixelated}.brand strong{font-size:23px;letter-spacing:2px}
+.brand span{border-left:1px solid #a2aba2;padding-left:13px;font-size:14px}.nav span{font:600 14px monospace}
+button,a{cursor:pointer;font:inherit;font-weight:700;color:var(--green);background:none;border:none;padding:0;text-decoration:none}
+button:hover,a:hover{color:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid #f6934d;outline-offset:3px}
+main{width:min(92vw,1340px);margin:22px auto 30px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.5vw,40px);letter-spacing:.018em;line-height:1.4}
+h2{font-size:18px}small,#key{font-weight:800;letter-spacing:.1em;color:var(--red)}
+.intro{margin-bottom:19px}.intro button{align-self:flex-end;background:var(--green);padding:9px 21px;color:#fff9e4;border:2px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:7px}
+.intro button:hover{background:#0d4e40}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) min(28%,350px);gap:24px}
+#stage,.library,aside{border:2px solid var(--ink);border-radius:11px;box-shadow:0 4px var(--ink);background:var(--paper)}
+#stage{position:relative;overflow:hidden;user-select:none;touch-action:none;isolation:isolate}
+canvas{image-rendering:pixelated;display:block;width:100%;height:auto}
+#sample{aspect-ratio:7/4}#stage.explore{cursor:grab}#stage.explore:active{cursor:grabbing}
+#labels{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;pointer-events:none}
+b,#where{color:white;font-size:14px;padding:5px 13px;border-radius:5px;background:#192f35ed}
+#right{color:#243638;background:#fff8d9}
+#compare{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:none}
+#divider{position:absolute;left:39%;top:0;bottom:0;width:3px;background:white;box-shadow:0 0 1px 1px #1a312b55}
+#divider strong{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--ink);width:40px;height:40px;border-radius:99px;text-align:center;font:800 24px/34px Arial}
+#where{position:absolute;top:14px;left:14px;pointer-events:none}
+#stage:focus-within{outline:3px solid #ff884b}
+[hidden]{display:none!important}
+.under{padding:16px 2px 13px;font-size:14px}
+.under button{flex-shrink:0}
+aside,.library{padding:18px 20px}
+#chapters{display:flex;flex-direction:column;gap:6px;margin:12px 0 20px}
+#chapters button{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:6px;color:var(--ink);text-align:left}
+#chapters button span{font:600 14px monospace}
+#chapters button:hover{background:#f3e9c7}
+#chapters button[aria-pressed=true]{background:var(--ink);color:#fff8d9}
+#chapters button[aria-pressed=true] span{color:#ffc46e}
+.explain{border-top:2px dotted #bdb9a1;padding-top:17px}
+#key{font-size:17px;letter-spacing:.02em}
+p{line-height:1.85;margin-top:9px}#try{font-size:14px;color:#355949;background:#e6efcf;padding:11px 14px;border-radius:7px}
+.library{padding:11px 16px 15px}
+.head{justify-content:start;margin-bottom:9px}.head button{margin-left:auto}.head span,.head button,footer{font-size:13px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#cards button{display:flex;align-items:center;gap:11px;background:#f1ecda;border:1px solid #d5d0b9;border-radius:7px;text-align:left;padding:7px;color:var(--ink)}
+#cards button:hover{border-color:var(--green);background:#dee8c2}
+#cards canvas{width:56px;height:56px;border-radius:4px;background:repeating-conic-gradient(#fffefa 0 25%,#ded9c7 0 50%) 0 0 / 14px 14px}
+#cards small{display:block;color:#576160;font:12px monospace;letter-spacing:0}
+footer{margin-top:22px}footer a{flex-shrink:0}
+@media(max-width:990px){
+  .layout{grid-template-columns:1fr}#chapters{flex-direction:row;flex-wrap:wrap}
+  #chapters button{padding:9px;gap:6px}aside{padding:14px}
+}
+@media(max-width:650px){
+  .brand span,.nav span{display:none}.brand strong{font-size:19px}header{height:54px}
+  #cards{grid-template-columns:1fr 1fr}#cards canvas{width:39px;height:39px}
+  #labels{inset:7px 7px auto}b,#where{font-size:12px;padding:3px 7px}
+  .under,.nav a,.intro button{font-size:12px}.intro button{padding:7px 12px}
+  .intro{align-items:flex-start;flex-wrap:wrap;gap:7px}h1{font-size:22px}
+  .head span{font-size:11px}.head{gap:6px}.library{padding:10px}
+  #chapters{display:grid;grid-template-columns:1fr 1fr}
+  #chapters button{font-size:13px}#chapters button span{font-size:11px}
+}
+#seed:disabled{opacity:.42;cursor:default;color:var(--ink)}#homeView{margin-left:auto}#where{font:600 13px/1.5 monospace}
+
+.under{flex-wrap:wrap;gap:9px}#seedForm,#panbar{display:flex;gap:9px;align-items:center}
+#seedForm{margin-left:auto}#number{border:1px solid #8c9885;border-radius:5px;font:600 15px monospace;padding:6px 7px;width:98px;color:var(--ink);background:var(--paper)}
+#seedForm button,#panbar button{border:1px solid #b6c2aa;border-radius:4px;padding:4px 9px;background:#fffeed}
+#seedForm button[type=submit]{background:var(--green);color:white}
+@media(max-width:580px){#seedForm{margin-left:0}#number{width:90px}#seedForm button{font-size:13px}}
+@media(min-width:990px) and (max-height:820px){
+  header{height:49px}main{margin:10px auto;width:min(92vw,1100px)}h1{font-size:27px}.intro{margin-bottom:10px}
+  .intro div{display:flex;align-items:center;gap:16px}.intro button{font-size:13px;padding:6px 16px}
+  #chapters{gap:3px}#chapters button{padding:9px}aside{padding:15px}.under{padding:13px 0 10px}
+  p{font-size:14px}.library{padding:9px 14px}.head{margin-bottom:6px}
+}
